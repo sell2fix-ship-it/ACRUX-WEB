@@ -1,3 +1,21 @@
+// Send a GA4 event if the Google tag is loaded (no personal data is sent)
+function trackEvent(name, params) {
+    if (typeof gtag === 'function') {
+        gtag('event', name, Object.assign({ transport_type: 'beacon' }, params || {}));
+    }
+}
+
+// Phone taps: any tel: link on any page, including links added later
+document.addEventListener('click', function(e) {
+    const link = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (link) {
+        trackEvent('phone_call_click', {
+            link_text: (link.textContent || '').trim().slice(0, 100),
+            page_path: window.location.pathname
+        });
+    }
+}, true);
+
 document.addEventListener('DOMContentLoaded', function() {
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const nav = document.querySelector('.nav');
@@ -63,6 +81,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
             try {
                 await sendViaEmailJS(data);
+                trackEvent('generate_lead', {
+                    form_id: formId,
+                    situation: data.situation || 'Not specified',
+                    page_path: window.location.pathname
+                });
                 alert('Thank you for your submission! We will contact you within 24 hours with a fair cash offer.');
                 form.reset();
             } catch (error) {
