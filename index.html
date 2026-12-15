@@ -502,6 +502,8 @@ h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; line-height: 1.2; }
   border-radius: 12px;
   padding: 22px 20px;
   transition: background 0.2s, border-color 0.2s;
+  position: relative;
+  cursor: pointer;
 }
 .situation-card:hover {
   background: rgba(232,168,56,0.15);
@@ -529,6 +531,16 @@ h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; line-height: 1.2; }
   letter-spacing: 0.5px;
 }
 .situation-link::after { content: ' →'; }
+/* Make the whole card clickable via its Learn more link */
+.situation-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.situation-card:focus-within {
+  border-color: rgba(232,168,56,0.8);
+}
 
 /* ====================================================
    BENEFITS
