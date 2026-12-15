@@ -22,13 +22,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (mobileMenuToggle && nav) {
         mobileMenuToggle.addEventListener('click', function() {
-            nav.classList.toggle('active');
+            const open = nav.classList.toggle('active');
+            mobileMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
 
         const navLinks = nav.querySelectorAll('a');
         navLinks.forEach(link => {
             link.addEventListener('click', function() {
                 nav.classList.remove('active');
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
             });
         });
     }
@@ -110,7 +112,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 e.preventDefault();
                 const target = document.querySelector(href);
                 if (target) {
-                    const headerOffset = 80;
+                    const headerEl = document.querySelector('.header');
+                    const headerOffset = (headerEl ? headerEl.offsetHeight : 80) + 12;
                     const elementPosition = target.getBoundingClientRect().top;
                     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
                     window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
