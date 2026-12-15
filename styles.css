@@ -941,3 +941,31 @@ html {
     scroll-behavior: smooth;
 }
 
+
+/* Language switch (English / Español) */
+.nav a.lang-switch {
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 700;
+}
+
+/* Tablet / small laptop: collapse the main menu earlier so it never wraps */
+.nav a { white-space: nowrap; }
+@media (max-width: 1100px) {
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        gap: 15px;
+    }
+    .nav.active { display: flex; }
+    .nav.active .lang-switch { align-self: flex-start; }
+    .mobile-menu-toggle { display: flex; }
+}

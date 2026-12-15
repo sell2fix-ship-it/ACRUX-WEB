@@ -1,3 +1,6 @@
+// Spanish pages live under /es/ and set <html lang="es">
+const IS_ES = (document.documentElement.lang || '').toLowerCase().startsWith('es');
+
 // Send a GA4 event if the Google tag is loaded (no personal data is sent)
 function trackEvent(name, params) {
     if (typeof gtag === 'function') {
@@ -11,6 +14,7 @@ document.addEventListener('click', function(e) {
     if (link) {
         trackEvent('phone_call_click', {
             link_text: (link.textContent || '').trim().slice(0, 100),
+            language: IS_ES ? 'es' : 'en',
             page_path: window.location.pathname
         });
     }
@@ -48,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 property_address: params.address || params.property_address || '',
                 situation: params.situation || 'Not specified',
                 price_range: params.price_range || 'Not specified',
-                message: params.message || 'No additional details provided',
+                message: (IS_ES ? '[LEAD EN ESPAÑOL] ' : '') + (params.message || 'No additional details provided'),
                 to_email: 'info@acruxtrust.com'
             }
         };
@@ -76,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const submitBtn = form.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
+            submitBtn.textContent = IS_ES ? 'Enviando...' : 'Sending...';
 
             const formData = new FormData(form);
             const data = Object.fromEntries(formData);
@@ -85,14 +89,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 await sendViaEmailJS(data);
                 trackEvent('generate_lead', {
                     form_id: formId,
+                    language: IS_ES ? 'es' : 'en',
                     situation: data.situation || 'Not specified',
                     page_path: window.location.pathname
                 });
-                alert('Thank you for your submission! We will contact you within 24 hours with a fair cash offer.');
+                alert(IS_ES
+                    ? '¡Gracias! Lo contactaremos en menos de 24 horas con una oferta justa en efectivo.'
+                    : 'Thank you for your submission! We will contact you within 24 hours with a fair cash offer.');
                 form.reset();
             } catch (error) {
                 console.error('Form submission error:', error);
-                alert('There was an error sending your message. Please try again or call us at (305) 925-2475.');
+                alert(IS_ES
+                    ? 'Hubo un error al enviar su mensaje. Intente de nuevo o llámenos al (305) 925-2475.'
+                    : 'There was an error sending your message. Please try again or call us at (305) 925-2475.');
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = originalText;
